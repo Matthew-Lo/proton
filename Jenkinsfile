@@ -2,7 +2,7 @@ pipeline {
     // run the jobs ont he jenkins instance itself
     agent any
     tools {
-        maven "MAVEN3.9.9"
+        maven "MAVEN3.9"
         jdk "JDK17"
     }
     
