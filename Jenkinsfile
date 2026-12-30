@@ -54,7 +54,7 @@ pipeline {
         stage('Checkstyle Analysis'){
             // code analysis tool which will check for any issues with your code and suggest best practices on vulnerabilities 
             steps {
-                sh 'mn -s settings.xml checkstyle:checkstyle'
+                sh 'mvn -s settings.xml checkstyle:checkstyle'
             }
         }
         stage('Sonar Analysis') {
