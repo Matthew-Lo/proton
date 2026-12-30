@@ -1,3 +1,7 @@
+def COLOR_MAP = [
+    'SUCCESS': 'good',
+    'FAILURE': 'danger',
+]
 pipeline {
     // run the jobs ont he jenkins instance itself
     agent any
@@ -104,6 +108,20 @@ pipeline {
                 )
             }
         }
-
     }
+    // post section is used to send notifications to slack channel after the build is complete
+    post {
+        // always section will always run regardless of the build status
+        always {
+            echo 'Slack Notifications.'
+            // slackSend is a jenkins plugin that sends notifications to slack channel
+            // 3 arguements are channel and message
+            slackSend channel: '#jenkinscicd',
+            // typically returns "SUCCESS", "UNSTABLE" or "FAILURE" depending on the build status
+                color: COLOR_MAP[currentBuild.currentResult],
+                // job and job pipeline name, build and build number, URL of the build job in jenkins so you can click on it and see the build logs
+                message: "*${currentBuild.currentResult}:* Job ${env.JOB_NAME} build ${env.BUILD_NUMBER} \n More info at: ${env.BUILD_URL}"
+        }
+    }
+
 }
