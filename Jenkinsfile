@@ -81,6 +81,31 @@ pipeline {
                 }
             }
         }
+        stage("UploadArtifacts"){
+            stage("UploadArtifact"){
+                steps{
+                    nexusArtifactUploader(
+                    nexusVersion: 'nexus3',
+                    protocol: 'http',
+                    nexusUrl: "${NEXUSIP}:${NEXUSPORT}",
+                    // folder in nexus where the artifact will be uploaded to called QA
+                    groupId: 'QA',
+                    // jenkins built in variables build_id is the build number (the one generated after each time you click "build now") and build_timestamp is the time of the build
+                    version: "${env.BUILD_ID}-${env.BUILD_TIMESTAMP}",
+                    // repo you're uploading to
+                    repository: "${RELEASE_REPO}",
+                    // login credential saved in jenkins
+                    credentialsId: "${NEXUS_LOGIN}",
+                    artifacts: [
+                        [artifactId: 'vproapp',
+                        classifier: '',
+                        file: 'target/vprofile-v2.war',
+                        type: 'war']
+                    ]
+                    )
+                }
+            }
+        }
 
     }
 }
